@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#58135b">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>VisitePRO </title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M12%2010c8-8%2020-8%2028%200l20%2020-14%2014L12%2024c-8-5-8-10%200-14z%22%20fill%3D%22%23008046%22%2F%3E%3Cpath%20d%3D%22M108%20110c-8%208-20%208-28%200L60%2090l14-14%2034%2020c8%205%208%2010%200%2014z%22%20fill%3D%22%23008046%22%2F%3E%3Cpath%20d%3D%22M108%2010c-8-8-20-8-28%200L60%2030l14%2014%2034-20c8-5%208-10%200-14z%22%20fill%3D%22%239e0059%22%2F%3E%3Cpath%20d%3D%22M12%20110c8%208%2020%208%2028%200l20-20-14-14-34%2020c-8%205-8%2010%200%2014z%22%20fill%3D%22%239e0059%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2234%22%20width%3D%2228%22%20height%3D%2252%22%20rx%3D%2214%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
@@ -1788,6 +1788,10 @@ function changeView(v) {
   if (v === 'inspection') initInspection();
   if (v === 'report') { populateSignatories(); generateReport(); resizeSigPads(); }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (_) {}
 }
 
 /* ============================================================

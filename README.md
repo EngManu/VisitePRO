@@ -51,7 +51,17 @@ Le bouton **« ⬇ Télécharger l'application (fichier HTML autonome) »** dans
 ouverte directement depuis l'appareil, sans serveur. Ce bouton n'est pas disponible en
 ouverture locale (`file://`) : dans ce cas, récupérez `index.html` depuis le dépôt.
 
-## Installation / usage
+## Application installable et hors ligne
+
+Le fichier `sw.js` (service worker) met l'écran en cache : l'application s'ouvre instantanément et
+reste consultable sans connexion après la première visite. Il ne s'enregistre qu'en `http(s)`
+(GitHub Pages) ; une ouverture en local (`file://`) n'en a pas besoin, le fichier étant autonome.
+
+Sur Android Chrome, l'invite **« Installer »** peut apparaître (icône + manifeste + service worker).
+Sur iPhone/iPad, Safari n'offre pas d'installation automatique : utilisez **Partager → Ajouter à
+l'écran d'accueil**.
+
+
 
 1. Ouvrir `index.html` dans un navigateur récent (Chrome, Edge, Firefox, Safari).
 2. Cliquer sur « Démarrer » puis cocher l'avertissement de sécurité.

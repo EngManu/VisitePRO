@@ -2788,6 +2788,14 @@ function bindAll() {
       const res = await fetch(location.pathname, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const blob = await res.blob();
+      const file = new File([blob], 'VisitePRO.html', { type: 'text/html' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'VisitePRO' });
+          toast('Fichier prêt : enregistrez-le depuis la feuille de partage', 'info');
+        } catch (_) { /* partage annulé */ }
+        return;
+      }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = 'VisitePRO.html';

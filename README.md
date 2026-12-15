@@ -44,7 +44,24 @@ est prérempli (`Rapport_Inspection_<projet>_V<version>_<date>.pdf`, `.doc`, `.j
 - Le bouton « Enregistré » indique l'enregistrement local automatique ; il ne signifie pas qu'un
   fichier a été téléchargé.
 
-## Installation / usage
+## Télécharger l'application
+
+Le bouton **« ⬇ Télécharger l'application (fichier HTML autonome) »** dans le panneau
+*Paramètres* recopie le fichier servi (`index.html`) en local : l'application peut alors être
+ouverte directement depuis l'appareil, sans serveur. Ce bouton n'est pas disponible en
+ouverture locale (`file://`) : dans ce cas, récupérez `index.html` depuis le dépôt.
+
+## Application installable et hors ligne
+
+Le fichier `sw.js` (service worker) met l'écran en cache : l'application s'ouvre instantanément et
+reste consultable sans connexion après la première visite. Il ne s'enregistre qu'en `http(s)`
+(GitHub Pages) ; une ouverture en local (`file://`) n'en a pas besoin, le fichier étant autonome.
+
+Sur Android Chrome, l'invite **« Installer »** peut apparaître (icône + manifeste + service worker).
+Sur iPhone/iPad, Safari n'offre pas d'installation automatique : utilisez **Partager → Ajouter à
+l'écran d'accueil**.
+
+
 
 1. Ouvrir `index.html` dans un navigateur récent (Chrome, Edge, Firefox, Safari).
 2. Cliquer sur « Démarrer » puis cocher l'avertissement de sécurité.
@@ -72,7 +89,8 @@ Le favicon et le logo de démarrage sont également intégrés directement dans 
 .
 ├── index.html              # application complète (HTML/CSS/JS, jsPDF 2.5.1 intégré)
 ├── manifest.webmanifest    # métadonnées d'installation (nom, couleurs, icônes)
-├── icon-192.png            # icône 192 × 192 (installation / Android)
+├── icon-192.png            # icône 192 × 192, générée depuis la capture fournie
+│                            # (l'application utilise l'image comme icône d'installation)
 ├── icon-512.png            # icône 512 × 512 (écrans haute résolution)
 ├── icon-maskable-512.png   # variante « maskable » (recadrage sécurisé par les OS)
 ├── apple-touch-icon.png    # 180 × 180 (écran d'accueil iOS)

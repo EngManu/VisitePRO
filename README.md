@@ -72,7 +72,8 @@ Le favicon et le logo de démarrage sont également intégrés directement dans 
 .
 ├── index.html              # application complète (HTML/CSS/JS, jsPDF 2.5.1 intégré)
 ├── manifest.webmanifest    # métadonnées d'installation (nom, couleurs, icônes)
-├── icon-192.png            # icône 192 × 192 (installation / Android)
+├── icon-192.png            # icône 192 × 192, générée depuis la capture fournie
+│                            # (l'application utilise l'image comme icône d'installation)
 ├── icon-512.png            # icône 512 × 512 (écrans haute résolution)
 ├── icon-maskable-512.png   # variante « maskable » (recadrage sécurisé par les OS)
 ├── apple-touch-icon.png    # 180 × 180 (écran d'accueil iOS)

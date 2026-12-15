@@ -44,6 +44,13 @@ est prérempli (`Rapport_Inspection_<projet>_V<version>_<date>.pdf`, `.doc`, `.j
 - Le bouton « Enregistré » indique l'enregistrement local automatique ; il ne signifie pas qu'un
   fichier a été téléchargé.
 
+## Télécharger l'application
+
+Le bouton **« ⬇ Télécharger l'application (fichier HTML autonome) »** dans le panneau
+*Paramètres* recopie le fichier servi (`index.html`) en local : l'application peut alors être
+ouverte directement depuis l'appareil, sans serveur. Ce bouton n'est pas disponible en
+ouverture locale (`file://`) : dans ce cas, récupérez `index.html` depuis le dépôt.
+
 ## Installation / usage
 
 1. Ouvrir `index.html` dans un navigateur récent (Chrome, Edge, Firefox, Safari).
